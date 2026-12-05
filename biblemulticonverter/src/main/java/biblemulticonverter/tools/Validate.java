@@ -164,6 +164,10 @@ public class Validate implements ExportFormat {
 		} else if (exportArgs.length == 1 && exportArgs[0].equals("PrintHeadlines")) {
 			System.out.println("Headlines:");
 			printHeadlines(bible);
+                } else if (exportArgs.length == 1 && exportArgs[0].equals("PrintStatistics")) {
+                        printStatistics(bible);
+                } else if (exportArgs.length == 1 && exportArgs[0].equals("PrintBookCount")) {
+                    System.out.println("Number of books: " + bible.getBooks().size());
 		} else if (exportArgs.length > 0) {
 			System.out.println("WARNING: Unsupported arguments: " + Arrays.toString(exportArgs));
 		}
@@ -227,6 +231,27 @@ public class Validate implements ExportFormat {
 		}
 		hsv.printVerseRange();
 	}
+        
+        
+        private void printStatistics(Bible bible) {
+
+            int bookCount = bible.getBooks().size();
+            int chapterCount = 0;
+            int verseCount = 0;
+
+            for (Book book : bible.getBooks()) {
+                chapterCount += book.getChapters().size();
+
+                for (Chapter chapter : book.getChapters()) {
+                    verseCount += chapter.getVerses().size();
+                }
+            }
+
+            System.out.println("Bible Statistics:");
+            System.out.println("\tBooks: " + bookCount);
+            System.out.println("\tChapters: " + chapterCount);
+            System.out.println("\tVerses: " + verseCount);
+        }
 
 	private static class ShortVerseVisitor extends VisitorAdapter<RuntimeException> {
 
