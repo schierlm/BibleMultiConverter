@@ -63,7 +63,7 @@ public class Obsidian implements ExportFormat {
 					}
 					for (VirtualVerse vv : ch.createVirtualVerses()) {
 						for (Headline hl : vv.getHeadlines()) {
-							bw.write("#####".substring(0, 1 + Math.max(hl.getDepth(), 4)));
+							bw.write("#####".substring(0, 1 + Math.min(hl.getDepth(), 4)));
 							bw.write(' ');
 							hl.accept(new ObsidianVisitor(bw, null, null, inlineHTML, ""));
 							bw.write("\n");
@@ -136,7 +136,7 @@ public class Obsidian implements ExportFormat {
 		@Override
 		public Visitor<IOException> visitHeadline(int depth) throws IOException {
 			// for prolog only (in verses, already parsed by virtual verse)
-			writer.write("#####".substring(0, 1 + Math.max(depth, 4)));
+			writer.write("#####".substring(0, 1 + Math.min(depth, 4)));
 			writer.write(' ');
 			pushSuffix("\n");
 			return this;
