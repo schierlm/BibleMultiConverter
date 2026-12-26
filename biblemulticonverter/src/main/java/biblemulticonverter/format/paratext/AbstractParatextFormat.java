@@ -410,7 +410,7 @@ public abstract class AbstractParatextFormat implements RoundtripFormat {
 				}
 				String src = attributes.getOrDefault("src", "");
 				Visitor<RuntimeException> v = ctx.currentVisitor.visitFormattingInstruction(FormattingInstructionKind.ITALIC);
-				v.visitHyperlink(HyperlinkType.IMAGE, src).visitText(caption);
+				v.visitHyperlink(HyperlinkType.IMAGE, escapeHyperlink(src)).visitText(caption);
 			}
 
 			@Override
@@ -434,6 +434,10 @@ public abstract class AbstractParatextFormat implements RoundtripFormat {
 				v.finished();
 		}
 		return bk;
+	}
+
+	private static String escapeHyperlink(String link) {
+		return link.replace("&", "%26").replace("<", "%3C").replace(">", "%3E").replace("\"", "%22");
 	}
 
 	public final List<ParatextBook> doImportBooks(File inputFile) throws Exception {
@@ -966,12 +970,12 @@ public abstract class AbstractParatextFormat implements RoundtripFormat {
 				newVisitor = newVisitor.visitCSSFormatting(kind.getCss());
 			}
 			if (attributes.containsKey("link-id")) {
-				newVisitor = newVisitor.visitHyperlink(HyperlinkType.ANCHOR, attributes.get("link-id"));
+				newVisitor = newVisitor.visitHyperlink(HyperlinkType.ANCHOR, escapeHyperlink(attributes.get("link-id")));
 			}
 			if (attributes.containsKey("link-href")) {
 				String target = attributes.get("link-href");
 				if (!target.matches("[A-Z0-9]{3} [0-9:.-]+"))
-					newVisitor = newVisitor.visitHyperlink(target.startsWith("#") ? HyperlinkType.INTERNAL_LINK : HyperlinkType.EXTERNAL_LINK, target);
+					newVisitor = newVisitor.visitHyperlink(target.startsWith("#") ? HyperlinkType.INTERNAL_LINK : HyperlinkType.EXTERNAL_LINK, escapeHyperlink(target));
 			}
 			justOpenedFootnote = null;
 			visitorStackAdd(newVisitor);
