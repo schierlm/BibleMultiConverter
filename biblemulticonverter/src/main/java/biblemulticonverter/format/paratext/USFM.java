@@ -505,6 +505,8 @@ public class USFM extends AbstractParatextFormat {
 			}
 			bw.write("\n\\ide UTF-8");
 			for (Map.Entry<String, String> attr : book.getAttributes().entrySet()) {
+				if (attr.getKey().equals("ide"))
+					continue; // already written above
 				bw.write("\n\\" + attr.getKey().replaceFirst("@[0-9]+$", "") + " " + escape(attr.getValue(), false));
 			}
 			book.accept(new ParatextBookContentVisitor<IOException>() {
