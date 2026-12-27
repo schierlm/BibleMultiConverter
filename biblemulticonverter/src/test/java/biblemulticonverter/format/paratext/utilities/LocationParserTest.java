@@ -98,6 +98,11 @@ public class LocationParserTest {
 	}
 
 	@Test
+	public void test_missing_location() {
+		assertFalse(parser.parse(null));
+	}
+
+	@Test
 	public void test_isValidVerseId() {
 		assertTrue(LocationParser.isValidVerseId("10", false));
 		assertTrue(LocationParser.isValidVerseId("10a", false));
