@@ -37,6 +37,9 @@ public class LocationParser {
 
 	public boolean parse(String rawLocation) {
 		reset();
+		if (rawLocation == null) {
+			return false;
+		}
 		Matcher matcher = LOCATION_PATTERN.matcher(rawLocation);
 		boolean isValid = matcher.matches();
 		if (!isValid) {
