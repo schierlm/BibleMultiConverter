@@ -128,6 +128,23 @@ public class USX3Test {
 		usfm.doExportBook(paratextBook, resultFile);
 	}
 
+	@Test
+	public void test_import_USX3_with_ide_export_USFM() throws Exception {
+		File originalFile = getResource("/usx3/GEN-with-only-USX3-end-milestones.usx");
+		File resultFile = createTempFile("usfm-export", ".usfm");
+
+		ParatextBook paratextBook = new USX3().doImportBook(originalFile);
+		paratextBook.getAttributes().put("ide", "Unicode UTF-8");
+		new USFM().doExportBook(paratextBook, resultFile);
+
+		List<String> ideLines = new ArrayList<>();
+		for (String line : Files.readAllLines(resultFile.toPath(), StandardCharsets.UTF_8)) {
+			if (line.startsWith("\\ide"))
+				ideLines.add(line);
+		}
+		assertEquals(Arrays.asList("\\ide UTF-8"), ideLines);
+	}
+
 	/**
 	 * Tests whether or not a single space between two XML nodes is preserved:
 	 * <p>
